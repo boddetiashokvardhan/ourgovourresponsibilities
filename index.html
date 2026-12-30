@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Government Our Responsibility | Voice-First State & Central Civic Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="tricolor-strip"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group" id="brandHomeBtn" title="Our Government Our Responsibility">
+        <div class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="100%" height="100%">
+            <circle cx="32" cy="32" r="30" fill="#0B2545" stroke="#FDE68A" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#E07A16" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <path d="M18 42 H46 M22 42 V30 M28 42 V28 M36 42 V28 M42 42 V30 M19 30 Q32 16 45 30 Z" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="18" r="2.2" fill="#FDE68A"/>
+            <path d="M22 46 Q32 52 42 46" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="hdrTitle">Our Government Our Responsibility</div>
+          <div class="brand-sub" id="hdrSub">State (AP) & Central Civic AI Portal • Powered by HackPulse Core (VIIT)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang="en" id="langBtnEn">English</button>
+          <button type="button" class="lang-btn" data-lang="te" id="langBtnTe">తెలుగు</button>
+        </div>
+
+        <button type="button" class="btn btn-emerald btn-sm" id="btnHeaderCallMode" title="Start Continuous Phone-Call Conversation with Mitra AI">
+          📞 <span id="callBtnLabel">Talk Live</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost-light btn-sm" id="btnVoiceMute" title="Toggle Voice Output">
+          🔊 <span id="muteLabel">Voice On</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost-light btn-sm" id="btnOpenSettings" title="Configure Real SMS OTP Backend & Gemini Live AI">
+          ⚙️ <span id="settingsBtnLabel">Live API</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost-light btn-sm" id="btnOpenDbHeader" title="View JS Database & MySQL Export">
+          🗄️ <span id="dbBtnLabel">Database</span>
+        </button>
+
+        <button type="button" class="btn btn-saffron btn-sm hidden" id="btnHeaderLogout">
+          🚪 <span id="logoutBtnLabel">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Phone-Call Style Floating Bar (shown when Continuous Call Mode is active) -->
+  <div id="liveCallBar" class="live-call-bar hidden" role="status" aria-live="polite">
+    <div class="live-call-left">
+      <div class="call-pulse-dot"></div>
+      <div>
+        <div class="live-call-title" id="liveCallTitle">Mitra AI — Live Voice Call</div>
+        <div class="live-call-sub" id="liveCallSub">Listening like a friend... speak freely in English or Telugu</div>
+      </div>
+    </div>
+    <div class="waveform active" style="margin:0;"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="live-call-actions">
+      <span class="mono" id="liveCallTimer" style="font-size:0.84rem;color:#FDE68A;font-weight:700;">00:00</span>
+      <button type="button" class="btn btn-danger btn-xs" id="btnEndCallBar">End Call</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Main SPA Root -->
+  <main id="appRoot"></main>
+
+  <!-- Floating Global Voice Assistant Orb -->
+  <div class="voice-fab-wrap" id="voiceFabWrap">
+    <div class="voice-fab-tooltip hidden" id="voiceFabTooltip">Tap to talk like a phone call</div>
+    <button type="button" class="voice-fab" id="globalVoiceFab" title="Talk to Mitra AI (Continuous Voice)" aria-label="Voice Command Assistant">
+      📞
+    </button>
+  </div>
+
+  <!-- Modal Host -->
+  <div id="modalHost" class="hidden"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div>
+      <strong id="ftrAppTitle">Our Government Our Responsibility</strong> •
+      <span>మన ప్రభుత్వం - మన బాధ్యత</span> •
+      <span>State (AP) & Central Government Voice AI Portal</span>
+    </div>
+    <div style="margin-top:6px;">
+      <strong id="ftrPowered">Powered by HackPulse Core (VIIT)</strong> &nbsp;|&nbsp;
+      <a href="https://rtionline.gov.in/" target="_blank" rel="noopener" style="color:#93C5FD;">Central RTI Portal</a> &nbsp;|&nbsp;
+      <a href="https://www.indiabudget.gov.in/" target="_blank" rel="noopener" style="color:#93C5FD;">Union Budget</a> &nbsp;|&nbsp;
+      <a href="https://apfinance.gov.in/" target="_blank" rel="noopener" style="color:#93C5FD;">AP Finance</a>
+    </div>
+  </footer>
+
+  <!-- Ordered classic scripts (works on file:// and http://) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/live-api.js"></script>
+  <script src="js/data-seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/nlp.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
